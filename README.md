@@ -1,0 +1,24 @@
+# Interview Hotline
+
+A phone number you dial to run a full mock interview. Twilio ConversationRelay carries the
+voice; the interviewer engine (question banks reused from
+[interview-drill](https://github.com/upscaspirant2027/interview-drill)) drives one question
+at a time, gives spoken feedback after each answer, and finishes with a spoken verdict.
+
+Built for the Twilio Voice AI Hackathon, Track 1 (The Voice AI Agent).
+
+- Pick a track with the webhook query: `https://<host>/twiml?track=job` (or `hr`, `upsc`)
+- Every call ends with a scorecard saved to `scorecards/<callSid>.json`
+- Feedback follows the honest-interviewer rule: specific, kind, not flattering
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+cp .env.example .env   # add PUBLIC_URL and your Google AI Studio key
+python main.py
+```
+
+Point your Twilio number's "A CALL COMES IN" webhook at `https://<host>/twiml?track=job`.
+
+MIT licensed.
