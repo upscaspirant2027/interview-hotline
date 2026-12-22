@@ -63,6 +63,7 @@ class InterviewSession:
         self.track = track if track in load_banks() else "job"
         self.questions = load_banks()[self.track]
         self.answered = set()
+        self.last_sent = None   # index of the question currently on the caller
         self.transcript = []   # list of {"role": "caller"|"fo", "text": ...}
         self.done = False
 

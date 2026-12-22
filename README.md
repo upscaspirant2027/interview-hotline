@@ -22,3 +22,18 @@ python main.py
 Point your Twilio number's "A CALL COMES IN" webhook at `https://<host>/twiml?track=job`.
 
 MIT licensed.
+
+## Run it locally
+
+```
+pip install -r requirements.txt
+python main.py            # PORT defaults to 8080
+```
+
+Simulate a full call without a phone or LLM key (the built-in mock brain answers):
+
+```
+python tests/simulate_call.py upsc 8080
+```
+
+The simulator speaks the ConversationRelay protocol against `/ws`, answers every question in the track's bank, and PASSes when the server writes a complete scorecard under `scorecards/`.

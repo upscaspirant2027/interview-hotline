@@ -62,6 +62,8 @@ async def ws(websocket: WebSocket):
                 track = params.get("track", "job") if isinstance(params, dict) else "job"
                 session = InterviewSession(call_sid, track)
                 first_idx, first_q = session.next_question()
+                session.last_sent = first_idx
+                session.log("question", first_q)
                 bank_brief = "; ".join(session.questions)
                 chat = Chat(SYSTEM_PROMPT + f"\n\nThe question bank for this call is: {bank_brief}")
                 sessions[call_sid] = session
@@ -74,6 +76,12 @@ async def ws(websocket: WebSocket):
                 reply = chats[call_sid].reply(f"Caller said: {caller_text}")
                 session.log("fo", reply)
                 await websocket.send_text(json.dumps({"type": "text", "token": reply, "voice": True}))
+                if session.last_sent is not None:
+                    session.mark_answered(session.last_sent)
+                    idx, q = session.next_question()
+                    session.last_sent = idx
+                    if q:
+                        session.log("question", q)
 
             elif mtype == "dtmf" and session:
                 # DTMF is reserved: v2 uses it for repeat-question or skip.
