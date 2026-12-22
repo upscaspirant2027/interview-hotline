@@ -120,7 +120,7 @@ class Chat:
             self.kind = "openai"
             self._base = base
             self._key = key
-            self._model = os.getenv("LLM_MODEL", "deepseek-v4.1-flash-uncensored:free")
+            self._model = os.getenv("LLM_MODEL", "deepseek-v4.1-flash-1214:free")
             self._messages = [{"role": "system", "content": system_prompt}]
 
     def reply(self, text: str) -> str:
