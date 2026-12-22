@@ -1,6 +1,9 @@
 """Interview Hotline - interviewer engine.
 Question banks reused from Interview Drill (github.com/upscaspirant2027/interview-drill).
-The LLM layer is abstracted so the Gemini key can be swapped for another provider later.
+The LLM layer is provider-agnostic: Google Gemini via GOOGLE_API_KEY, or any
+OpenAI-compatible endpoint via OPENAI_BASE_URL + OPENAI_API_KEY (+ LLM_MODEL).
+With no key configured the session runs on a built-in mock brain so the call
+plumbing can be tested end to end.
 """
 import json, os, pathlib
 
@@ -52,6 +55,7 @@ def load_banks():
         return json.loads(BANKS_PATH.read_text())
     return BANKS
 
+
 class InterviewSession:
     """Per-call state: chosen track, question order, answered set, full transcript."""
     def __init__(self, call_sid: str, track: str = "job"):
@@ -81,3 +85,67 @@ class InterviewSession:
                 "questions_total": len(self.questions),
                 "questions_answered": len(self.answered),
                 "done": self.done, "transcript": self.transcript}
+
+
+_MOCK_STATE = {"n": 0}
+
+class Chat:
+    """One conversation with the interview brain. Provider-agnostic."""
+    def __init__(self, system_prompt: str):
+        self.system_prompt = system_prompt
+        self.kind = "mock"
+        self._gemini_chat = None
+        self._messages = []
+        self._base = None
+        self._key = None
+        self._model = None
+
+        api_key = os.getenv("GOOGLE_API_KEY", "").strip()
+        if api_key:
+            try:
+                from google import genai
+                self._gemini_chat = genai.Client(api_key=api_key).chats.create(
+                    model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+                    config={"system_instruction": system_prompt},
+                )
+                self.kind = "gemini"
+                return
+            except Exception:
+                self.kind = "mock"
+                return
+
+        base = os.getenv("OPENAI_BASE_URL", "").strip().rstrip("/")
+        key = os.getenv("OPENAI_API_KEY", "").strip()
+        if base and key:
+            self.kind = "openai"
+            self._base = base
+            self._key = key
+            self._model = os.getenv("LLM_MODEL", "deepseek-v4.1-flash-uncensored:free")
+            self._messages = [{"role": "system", "content": system_prompt}]
+
+    def reply(self, text: str) -> str:
+        if self.kind == "gemini":
+            return self._gemini_chat.send_message(text).text
+        if self.kind == "openai":
+            self._messages.append({"role": "user", "content": text})
+            try:
+                import requests
+                resp = requests.post(
+                    f"{self._base}/chat/completions",
+                    headers={"Authorization": f"Bearer {self._key}",
+                             "Content-Type": "application/json"},
+                    json={"model": self._model, "messages": self._messages,
+                          "temperature": 0.7, "max_tokens": 300},
+                    timeout=30,
+                )
+                resp.raise_for_status()
+                out = resp.json()["choices"][0]["message"]["content"].strip()
+                self._messages.append({"role": "assistant", "content": out})
+                return out
+            except Exception as exc:
+                return (f"Sorry, my interview brain hiccuped just now. "
+                        f"Let me ask that again later. ({type(exc).__name__})")
+        # mock brain: acknowledges and hands back a next-question stub
+        _MOCK_STATE["n"] += 1
+        return (f"Mock brain: noted, thank you for that answer. "
+                f"(Turn {_MOCK_STATE['n']}; no LLM key configured.)")

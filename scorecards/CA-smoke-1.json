@@ -1,0 +1,17 @@
+{
+  "call_sid": "CA-smoke-1",
+  "track": "upsc",
+  "questions_total": 8,
+  "questions_answered": 0,
+  "done": false,
+  "transcript": [
+    {
+      "role": "caller",
+      "text": "Caller said: I am a botanist from IISER Pune, joined civil services prep in 2020."
+    },
+    {
+      "role": "fo",
+      "text": "Mock brain: noted, thank you for that answer. (Turn 1; no LLM key configured.)"
+    }
+  ]
+}
