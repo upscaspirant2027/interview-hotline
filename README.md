@@ -37,3 +37,12 @@ python tests/simulate_call.py upsc 8080
 ```
 
 The simulator speaks the ConversationRelay protocol against `/ws`, answers every question in the track's bank, and PASSes when the server writes a complete scorecard under `scorecards/`.
+
+## Live deployment
+
+A reference instance runs on Render's free tier (sleeps when idle; the first request after a gap can take ~50 seconds to wake):
+
+- Health check: https://interview-hotline.onrender.com/
+- The interview itself runs over Twilio ConversationRelay, so a live URL alone is not demoable; point your own Twilio number's webhook at it.
+
+It serves the built-in mock brain until an `LLM_API_KEY` env var is set on the service.
