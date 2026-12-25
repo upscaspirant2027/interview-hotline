@@ -1,0 +1,105 @@
+{
+  "call_sid": "CA-SIM-upsc",
+  "track": "upsc",
+  "questions_total": 8,
+  "questions_answered": 8,
+  "done": true,
+  "transcript": [
+    {
+      "role": "question",
+      "text": "Tell us about yourself: your education, your background, and why you chose civil services."
+    },
+    {
+      "role": "caller",
+      "text": "Answer 1: I would approach this by keeping the answer concrete and short."
+    },
+    {
+      "role": "fo",
+      "text": "Mock brain: noted, thank you for that answer. (Turn 1; no LLM key configured.)"
+    },
+    {
+      "role": "question",
+      "text": "Why do you want to join the civil services instead of pursuing a career in your field of study?"
+    },
+    {
+      "role": "caller",
+      "text": "Answer 2: I would approach this by keeping the answer concrete and short."
+    },
+    {
+      "role": "fo",
+      "text": "Mock brain: noted, thank you for that answer. (Turn 2; no LLM key configured.)"
+    },
+    {
+      "role": "question",
+      "text": "You are a district officer and a local MLA pressures you to transfer an honest official. How do you handle it?"
+    },
+    {
+      "role": "caller",
+      "text": "Answer 3: I would approach this by keeping the answer concrete and short."
+    },
+    {
+      "role": "fo",
+      "text": "Mock brain: noted, thank you for that answer. (Turn 3; no LLM key configured.)"
+    },
+    {
+      "role": "question",
+      "text": "India's examination system rewards memorisation. Argue for or against, with examples."
+    },
+    {
+      "role": "caller",
+      "text": "Answer 4: I would approach this by keeping the answer concrete and short."
+    },
+    {
+      "role": "fo",
+      "text": "Mock brain: noted, thank you for that answer. (Turn 4; no LLM key configured.)"
+    },
+    {
+      "role": "question",
+      "text": "What is the biggest challenge Indian agriculture faces today, and what would you do about it as an administrator?"
+    },
+    {
+      "role": "caller",
+      "text": "Answer 5: I would approach this by keeping the answer concrete and short."
+    },
+    {
+      "role": "fo",
+      "text": "Mock brain: noted, thank you for that answer. (Turn 5; no LLM key configured.)"
+    },
+    {
+      "role": "question",
+      "text": "How should a civil servant balance environmental protection with industrial development in a poor district?"
+    },
+    {
+      "role": "caller",
+      "text": "Answer 6: I would approach this by keeping the answer concrete and short."
+    },
+    {
+      "role": "fo",
+      "text": "Mock brain: noted, thank you for that answer. (Turn 6; no LLM key configured.)"
+    },
+    {
+      "role": "question",
+      "text": "Tell us about a book that changed how you think, and how it shows up in your work."
+    },
+    {
+      "role": "caller",
+      "text": "Answer 7: I would approach this by keeping the answer concrete and short."
+    },
+    {
+      "role": "fo",
+      "text": "Mock brain: noted, thank you for that answer. (Turn 7; no LLM key configured.)"
+    },
+    {
+      "role": "question",
+      "text": "What does integrity mean to you in practice, not in definition?"
+    },
+    {
+      "role": "caller",
+      "text": "Answer 8: I would approach this by keeping the answer concrete and short."
+    },
+    {
+      "role": "fo",
+      "text": "Mock brain: noted, thank you for that answer. (Turn 8; no LLM key configured.)"
+    }
+  ]
+}
